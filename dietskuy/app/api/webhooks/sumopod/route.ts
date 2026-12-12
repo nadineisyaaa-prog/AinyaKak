@@ -63,7 +63,16 @@ export async function POST(permintaan: Request) {
   const akar = objek(terverifikasi);
   const data = objek(akar.data);
 
-  const tipe = teksPertama(akar.type, akar.event, data.type, data.event);
+  // Nama event: SumoPod mengirim "event_type" di level atas. "type"/"event"
+  // tetap didukung sebagai cadangan (di akar maupun di dalam `data`).
+  const tipe = teksPertama(
+    akar.event_type,
+    akar.type,
+    akar.event,
+    data.event_type,
+    data.type,
+    data.event,
+  );
 
   // Field bisa ada di dalam `data` atau di level atas.
   const ambil = (...nama: string[]): unknown => {
